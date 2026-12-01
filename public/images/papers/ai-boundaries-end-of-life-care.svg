@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" font-family="Helvetica, Arial, sans-serif">
+  <style>.cap{font-size:18px;font-weight:700;fill:#222;text-anchor:middle}</style>
+  <rect width="240" height="240" fill="#fff"/>
+  <g id="art">
+  <!-- patient, inside their own boundary -->
+  <circle cx="84" cy="98" r="64" fill="#FBEAEA" stroke="#D9534F" stroke-width="4" stroke-dasharray="8 7"/>
+  <circle cx="84" cy="74" r="17" fill="#D9534F"/>
+  <path d="M50 134 Q50 96 84 96 Q118 96 118 134 Z" fill="#D9534F"/>
+  <path d="M84 126 C70 116 73 106 79 106 C82 106 84 109 84 111 C84 109 86 106 89 106 C95 106 98 116 84 126 Z" fill="#fff"/>
+  <!-- AI, assisting from outside the boundary -->
+  <g transform="translate(196,98)">
+    <line x1="0" y1="-24" x2="0" y2="-34" stroke="#4A7BB7" stroke-width="4"/>
+    <circle cx="0" cy="-37" r="5" fill="#4A7BB7"/>
+    <rect x="-25" y="-24" width="50" height="42" rx="10" fill="#4A7BB7"/>
+    <circle cx="-9" cy="-6" r="4" fill="#fff"/><circle cx="9" cy="-6" r="4" fill="#fff"/>
+    <path d="M-8 7 Q0 13 8 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path d="M190 132 C184 152 168 160 148 154" fill="none" stroke="#5BA888" stroke-width="4" stroke-linecap="round"/>
+  <path d="M157 148 L148 154 L155 163" fill="none" stroke="#5BA888" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="120" y="207" class="cap">Assist Me,</text>
+  <text x="120" y="228" class="cap">Don’t Replace Me</text>
+</svg>

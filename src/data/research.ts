@@ -36,8 +36,10 @@ export const RESEARCH_PLACEMENTS: Record<string, ResearchPlacement> = {
   // AI-assisted writing and authorship evaluation: https://arxiv.org/abs/2610.19767
   'pub-likelihood-not-authorship': { foundations: ['ai', 'interaction'], domains: ['creative-work'] },
   'pub-skillvetbench': { foundations: ['ai'], domains: [] },
+  'pub-open-web-deep-search': { foundations: ['ai'], domains: [] },
   'pub-tracing-genai-art': { foundations: ['human', 'interaction'], domains: ['creative-work'] },
   'pub-digital-privacy-end-of-life-care': { foundations: ['human'], domains: ['health'] },
+  'pub-ai-boundaries-end-of-life-care': { foundations: ['human', 'interaction'], domains: ['health'] },
   'pub-interpret-agent-behavior': { foundations: ['ai'], domains: [] },
   'pub-fanverse': { foundations: ['interaction'], domains: ['creative-work'] },
   'pub-grounded-theory-agent-behavior': { foundations: ['ai'], domains: [] },

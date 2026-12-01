@@ -4,7 +4,8 @@ import type { Publication } from '@/types'
 export const publications: Publication[] = [
   {
     id: 'pub-single-user-assistants-others',
-    title: 'How LLM Assistants Come to Involve People Beyond Their User',
+    title:
+      'When Single-User-Oriented LLM-based Assistants Involve Others: A Scoping Review of Pathways, Risks, and Responses',
     url: 'https://arxiv.org/abs/2609.14062',
     authors: 'Yulin Chen, Yang Zhan, **Zhuoran Lu**†, and Qiao Jin.',
     venue: 'arXiv',
@@ -55,6 +56,19 @@ export const publications: Publication[] = [
     thumb: '/images/papers/skillvetbench.svg',
   },
   {
+    id: 'pub-open-web-deep-search',
+    title: 'Deep Search in Real-World Web Environments',
+    url: 'https://arxiv.org/abs/2610.30181',
+    authors:
+      'Xiaomin Yu, Hongliang Chen, Zhe Huang, Shilin Yan, Shao-Rong Su, Xuqiao Ma, Feiyang Wang, Jiayu Chen, Jiwei Fang, Yu Yan, Yini Huang, Chen Chen, Ruoxi Cheng, Yuzhi He, Yuhui Zhang, Xiaoxing Hu, Chen Liu, Jianbo Lin, Yijiang Li, Xiaobin Hu, Menglong Li, **Zhuoran Lu**, Weishi Wang, Zhongqi Yue, and Chengwei Qin.',
+    venue: 'arXiv',
+    venueFull: 'Preprint, 2026.',
+    year: 2026,
+    focus: ['cognition'],
+    goal: ['understanding'],
+    thumb: '/images/papers/open-web-deep-search.svg',
+  },
+  {
     id: 'pub-tracing-genai-art',
     title:
       "Tracing Generative AI in Digital Art: A Longitudinal Study of Chinese Painters' Attitudes, Practices, and Identity Negotiation",
@@ -79,6 +93,20 @@ export const publications: Publication[] = [
     focus: ['social'],
     goal: ['understanding'],
     thumb: '/images/papers/digital-privacy-end-of-life-care.svg',
+  },
+  {
+    id: 'pub-ai-boundaries-end-of-life-care',
+    title:
+      'Assist Me, Do Not Replace Me: Terminally Ill Patients’ Expectations and Boundaries for AI in End-of-Life Care',
+    authors:
+      'Yibo Meng, Xiujun Chen, Bingyi Liu, Qiuyu Long, Xiaolan Ding, Huidi Lu, and **Zhuoran Lu**†.',
+    venue: 'IUI',
+    venueFull:
+      'The 32nd ACM Conference on Intelligent User Interfaces (IUI), Helsinki, February 2027.',
+    year: 2027,
+    focus: ['social'],
+    goal: ['understanding'],
+    thumb: '/images/papers/ai-boundaries-end-of-life-care.svg',
   },
   {
     id: 'pub-interpret-agent-behavior',
