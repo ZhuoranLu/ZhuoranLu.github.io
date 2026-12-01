@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" font-family="Helvetica, Arial, sans-serif">
+  <style>.cap{font-size:18px;font-weight:700;fill:#222;text-anchor:middle}</style>
+  <rect width="240" height="240" fill="#fff"/>
+  <g id="art">
+  <!-- routes: agent to router to memories -->
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <path d="M70 98 H88" stroke="#999"/>
+    <path d="M134 86 C150 76 146 40 164 40" stroke="#ccc" stroke-dasharray="4 7"/>
+    <path d="M140 98 H164" stroke="#5BA888"/>
+    <path d="M134 110 C150 120 146 156 164 156" stroke="#ccc" stroke-dasharray="4 7"/>
+  </g>
+  <!-- agent -->
+  <g transform="translate(42,100)">
+    <line x1="0" y1="-22" x2="0" y2="-32" stroke="#4A7BB7" stroke-width="4"/>
+    <circle cx="0" cy="-35" r="5" fill="#4A7BB7"/>
+    <rect x="-24" y="-22" width="48" height="40" rx="10" fill="#4A7BB7"/>
+    <circle cx="-9" cy="-5" r="4" fill="#fff"/><circle cx="9" cy="-5" r="4" fill="#fff"/>
+    <path d="M-8 7 Q0 12 8 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- router -->
+  <path d="M114 72 L140 98 L114 124 L88 98 Z" fill="#FDF3DC" stroke="#F2A541" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M102 98 H124 M118 91 L125 98 L118 105" fill="none" stroke="#F2A541" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- memories -->
+  <g stroke-width="2.5">
+    <g transform="translate(194,40)" fill="#FBEAEA" stroke="#D9534F">
+      <path d="M-26 -14 V14 A26 8 0 0 0 26 14 V-14"/><ellipse cx="0" cy="-14" rx="26" ry="8"/><path d="M-26 0 A26 8 0 0 0 26 0" fill="none"/>
+    </g>
+    <g transform="translate(194,98)" fill="#E6F2EC" stroke="#5BA888">
+      <path d="M-26 -14 V14 A26 8 0 0 0 26 14 V-14"/><ellipse cx="0" cy="-14" rx="26" ry="8"/><path d="M-26 0 A26 8 0 0 0 26 0" fill="none"/>
+    </g>
+    <g transform="translate(194,156)" fill="#EAF1F9" stroke="#4A7BB7">
+      <path d="M-26 -14 V14 A26 8 0 0 0 26 14 V-14"/><ellipse cx="0" cy="-14" rx="26" ry="8"/><path d="M-26 0 A26 8 0 0 0 26 0" fill="none"/>
+    </g>
+  </g>
+  </g>
+  <text x="120" y="207" class="cap">Self-Routing</text>
+  <text x="120" y="228" class="cap">Agent Memory</text>
+</svg>

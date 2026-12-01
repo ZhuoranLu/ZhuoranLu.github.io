@@ -40,6 +40,7 @@ export const RESEARCH_PLACEMENTS: Record<string, ResearchPlacement> = {
   'pub-tracing-genai-art': { foundations: ['human', 'interaction'], domains: ['creative-work'] },
   'pub-digital-privacy-end-of-life-care': { foundations: ['human'], domains: ['health'] },
   'pub-ai-boundaries-end-of-life-care': { foundations: ['human', 'interaction'], domains: ['health'] },
+  'pub-self-routing-multi-memory': { foundations: ['ai'], domains: [] },
   'pub-interpret-agent-behavior': { foundations: ['ai'], domains: [] },
   'pub-fanverse': { foundations: ['interaction'], domains: ['creative-work'] },
   'pub-grounded-theory-agent-behavior': { foundations: ['ai'], domains: [] },

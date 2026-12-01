@@ -109,6 +109,19 @@ export const publications: Publication[] = [
     thumb: '/images/papers/ai-boundaries-end-of-life-care.svg',
   },
   {
+    id: 'pub-self-routing-multi-memory',
+    title:
+      'Meta-Learning Self-Routing Multi-Memory Architectures for Continually Learning LLM Agent',
+    authors:
+      'Zhe Qian, Fei Luo, Zitao Wang, Zhuohan Ouyang, Ziyang Gong, **Zhuoran Lu**, Hehan Li, Liwei Qian, and Yanbiao Ma.',
+    venue: 'AAAI',
+    venueFull: 'The 41st Conference on Artificial Intelligence (AAAI), Montreal, February 2027.',
+    year: 2027,
+    focus: ['cognition'],
+    goal: ['designing'],
+    thumb: '/images/papers/self-routing-multi-memory.svg',
+  },
+  {
     id: 'pub-interpret-agent-behavior',
     title: 'How to Interpret Agent Behavior',
     url: 'https://arxiv.org/abs/2605.13625',
