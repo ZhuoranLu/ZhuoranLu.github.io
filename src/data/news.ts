@@ -2,6 +2,11 @@ import type { NewsItem } from '@/types'
 
 export const news: NewsItem[] = [
   {
+    id: 'n-2026-12-iab',
+    date: '2026.12',
+    text: 'We organized the first [Interpreting Agent Behavior (IAB)](https://iab-agents.github.io/) workshop at NeurIPS 2026 in Sydney. Thanks to all the speakers, authors, and attendees!',
+  },
+  {
     id: 'n-2026-09-hcomp',
     date: '2026.09',
     text: 'Both of our HCOMP 2026 papers — [One AI Signal, Many Human Judgments](https://doi.org/10.1145/3834580.3838736) and [Adaptive Selection of Effective AI Assistance](https://doi.org/10.1145/3834580.3838738) — received the Best Paper Honorable Mention!',
