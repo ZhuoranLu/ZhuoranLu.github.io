@@ -1,4 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { FaEnvelope, FaFilePdf, FaArrowUpRightFromSquare } from 'react-icons/fa6'
+import { SiGooglescholar } from 'react-icons/si'
 import { Layout } from '@/components/Layout'
 import { Section } from '@/components/Section'
 import { PublicationCard } from '@/components/PublicationCard'
@@ -13,55 +16,63 @@ import type { LabMember } from '@/types'
 const initials = (name: string) => name.split(/\s+/).map((part) => part[0]).join('').slice(0, 2)
 const plural = (count: number) => `${count} paper${count === 1 ? '' : 's'}`
 
-// The PI leads the member grid; the sidebar keeps the contact details.
-const director: LabMember = {
-  id: 'director',
-  name: profile.name,
-  role: 'Principal Investigator',
-  program: profile.title,
-  avatar: profile.avatar,
-  status: 'member',
-}
+// Placeholder tints, one per person so neighbours differ until photos arrive.
+const TINTS = [
+  { bg: '#F3E9E9', fg: '#7E5252' },
+  { bg: '#E7EDF4', fg: '#4A6380' },
+  { bg: '#E6F0EB', fg: '#4A6E5D' },
+  { bg: '#EFEDF4', fg: '#5E5677' },
+] as const
+const tintFor = (id: string) => TINTS[[...id].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % TINTS.length]
 
-function Avatar({ member }: { member: LabMember }) {
-  const ring = 'h-20 w-20 shrink-0 rounded-full ring-1 ring-brand-border'
-  return member.avatar
-    ? <img src={member.avatar} alt="" loading="lazy" className={`${ring} object-cover object-[center_15%]`} />
-    : (
-      <span aria-hidden="true" className={`${ring} flex items-center justify-center bg-brand-surface text-xl font-semibold text-brand-link`}>
-        {initials(member.name)}
-      </span>
-    )
-}
-
-function MemberCard({ member }: { member: LabMember }) {
+function Portrait({ member, size, text = 'text-2xl' }: { member: LabMember; size: string; text?: string }) {
+  if (member.avatar) {
+    return <img src={member.avatar} alt="" loading="lazy" className={`${size} shrink-0 rounded-full object-cover object-[center_15%]`} />
+  }
+  const tint = tintFor(member.id)
   return (
-    <li className="flex flex-col items-center rounded-xl border border-brand-border bg-white px-4 pb-5 pt-5 text-center">
-      <Avatar member={member} />
-      <h3 className="mt-3 font-semibold leading-snug text-brand-heading">
-        {member.url
-          ? (
-            <a href={member.url} target="_blank" rel="noopener noreferrer" className="!text-brand-heading underline decoration-brand-border underline-offset-4 hover:!text-brand-link hover:decoration-brand-link">
-              {member.name}<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          )
-          : member.name}
-      </h3>
-      <p className="mt-1 text-xs font-medium text-brand-link">{member.role}</p>
-      {(member.program || member.institution) && (
-        <p className="mt-1.5 text-xs leading-relaxed text-brand-muted">
-          {[member.program, member.institution].filter(Boolean).join(', ')}
-        </p>
-      )}
-    </li>
+    <span aria-hidden="true" className={`${size} ${text} flex shrink-0 items-center justify-center rounded-full font-semibold tracking-wide`} style={{ backgroundColor: tint.bg, color: tint.fg }}>
+      {initials(member.name)}
+    </span>
   )
 }
 
-function MemberList({ members }: { members: readonly LabMember[] }) {
+function PersonName({ member }: { member: LabMember }) {
+  if (!member.url) return <>{member.name}</>
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
-      {members.map((member) => <MemberCard key={member.id} member={member} />)}
-    </ul>
+    <a href={member.url} target="_blank" rel="noopener noreferrer" className="!text-brand-heading underline decoration-brand-border decoration-1 underline-offset-4 transition-colors hover:!text-brand-link hover:decoration-brand-link">
+      {member.name}<span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  )
+}
+
+function PrincipalInvestigator() {
+  const links = [
+    { href: `mailto:${profile.email}`, label: profile.email, icon: FaEnvelope, external: false },
+    { href: profile.scholarUrl, label: 'Google Scholar', icon: SiGooglescholar, external: true },
+    { href: profile.cvUrl, label: 'CV', icon: FaFilePdf, external: true },
+  ]
+  return (
+    <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
+      <img src={profile.avatar} alt="" className="h-32 w-32 shrink-0 rounded-full object-cover object-[center_15%] sm:h-36 sm:w-36" />
+      <div className="min-w-0">
+        <h3 className="text-xl font-semibold text-brand-heading">
+          <Link to="/" className="!text-brand-heading hover:!text-brand-link hover:!no-underline">{profile.name}</Link>
+        </h3>
+        <p className="mt-0.5 text-sm font-medium text-brand-link">Principal Investigator</p>
+        <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-brand-muted">{profile.bio}</p>
+        <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          {links.map(({ href, label, icon: Icon, external }) => (
+            <li key={label}>
+              <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="inline-flex items-center gap-2">
+                <Icon aria-hidden className="shrink-0 text-brand-subtle" />
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   )
 }
 
@@ -69,7 +80,7 @@ export function Lab() {
   const [foundation, setFoundation] = useState<ResearchFoundation | null>(null)
   const papers = useMemo(() => labPublications(publications), [])
   const visible = filterLabPublications(papers, labMembers, foundation && { kind: 'foundation', id: foundation })
-  const current = [director, ...labMembers.filter((member) => member.status === 'member')]
+  const current = labMembers.filter((member) => member.status === 'member')
   const alumni = labMembers.filter((member) => member.status === 'alumni')
   const memberNames = useMemo(() => labMembers.map((member) => member.name), [])
   const foundationLabel = RESEARCH_FOUNDATIONS.find((item) => item.id === foundation)?.label
@@ -82,37 +93,75 @@ export function Lab() {
   }, [])
 
   return (
-    <Layout sidebarNameAs="p">
-      <Section id="lab" title={lab.name} subtitle={lab.fullName} level={1}>
-        <div className="max-w-[36rem] space-y-4 leading-relaxed">
+    <Layout sidebar={false}>
+      <section id="lab" tabIndex={-1} className="pb-12 pt-12 sm:pt-16">
+        <h1 className="text-5xl font-semibold tracking-tight text-brand-heading sm:text-6xl">{lab.name}</h1>
+        <p className="mt-3 text-lg text-brand-heading">{lab.fullName}</p>
+        <p className="mt-1 text-sm text-brand-muted">{lab.affiliation}</p>
+        <div className="mt-8 max-w-[38rem] space-y-4 text-[17px] leading-relaxed">
           {lab.intro.map((paragraph, i) => <p key={i}>{renderInline(paragraph)}</p>)}
         </div>
-        <h2 className="mt-8 text-lg font-semibold text-brand-heading">Research Directions</h2>
-        <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+        <h2 className="sr-only">Research Directions</h2>
+        <ul className="mt-12 grid gap-8 border-t border-brand-border pt-8 sm:grid-cols-3 sm:gap-10">
           {RESEARCH_FOUNDATIONS.map((item) => (
-            <li key={item.id} className="rounded-xl border border-brand-border p-4">
-              <span className="flex items-center gap-2 font-semibold text-brand-heading">
-                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: item.color }} />
+            <li key={item.id}>
+              <span className="flex items-center gap-2.5 text-base font-semibold text-brand-heading">
+                <span aria-hidden="true" className="h-3 w-3 rounded-full" style={{ backgroundColor: item.color }} />
                 {item.label}
               </span>
-              <span className="mt-1 block text-sm leading-relaxed text-brand-muted">{item.description}</span>
+              <span className="mt-1.5 block text-sm leading-relaxed text-brand-muted">{item.description}</span>
             </li>
           ))}
         </ul>
-      </Section>
+      </section>
 
-      <Section id="lab-members" title="Lab Members">
-        <MemberList members={current} />
+      <Section id="lab-members" title="People">
+        <PrincipalInvestigator />
+        {current.length > 0 && (
+          <ul className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
+            {current.map((member) => (
+              <li key={member.id} className="flex flex-col items-center text-center">
+                <Portrait member={member} size="h-28 w-28" />
+                <h3 className="mt-4 font-semibold leading-snug text-brand-heading">
+                  <PersonName member={member} />
+                  {member.url && <FaArrowUpRightFromSquare aria-hidden className="ml-1.5 inline h-2.5 w-2.5 align-baseline text-brand-subtle" />}
+                </h3>
+                <p className="mt-0.5 text-sm text-brand-muted">{member.role}</p>
+                {(member.program || member.institution) && (
+                  <p className="mt-0.5 text-xs leading-relaxed text-brand-muted">
+                    {[member.program, member.institution].filter(Boolean).join(', ')}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
       </Section>
 
       {alumni.length > 0 && (
         <Section id="lab-alumni" title="Alumni">
-          <MemberList members={alumni} />
+          <ul className="grid gap-x-12 sm:grid-cols-2">
+            {alumni.map((member) => (
+              <li key={member.id} className="flex items-center gap-4 border-b border-brand-border py-4">
+                <Portrait member={member} size="h-12 w-12" text="text-sm" />
+                <div className="min-w-0">
+                  <h3 className="font-semibold leading-snug text-brand-heading">
+                    <PersonName member={member} />
+                    {member.url && <FaArrowUpRightFromSquare aria-hidden className="ml-1.5 inline h-2.5 w-2.5 align-baseline text-brand-subtle" />}
+                  </h3>
+                  <p className="text-sm text-brand-muted">
+                    {member.role}
+                    {(member.program || member.institution) && ` · ${[member.program, member.institution].filter(Boolean).join(', ')}`}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </Section>
       )}
 
-      <Section id="lab-publications" title="Lab Publications">
-        <div className="mb-5 space-y-3">
+      <Section id="lab-publications" title="Publications">
+        <div className="mb-6 space-y-3">
           <div role="group" aria-labelledby="lab-direction-label" className="flex flex-wrap items-center gap-2">
             <span id="lab-direction-label" className="mr-1 text-xs font-semibold uppercase tracking-wide text-brand-subtle">
               Research direction
