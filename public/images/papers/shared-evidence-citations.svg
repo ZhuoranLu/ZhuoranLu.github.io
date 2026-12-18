@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" font-family="Helvetica, Arial, sans-serif">
+  <style>.cap{font-size:18px;font-weight:700;fill:#222;text-anchor:middle}.lbl{font-size:12px;font-weight:700;fill:#666;text-anchor:middle}.n{font-size:10px;font-weight:700;fill:#fff;text-anchor:middle}</style>
+  <rect width="240" height="240" fill="#fff"/>
+  <g id="art" transform="translate(0,6)">
+  <!-- links: answer citations -> cited pages -> one shared evidence -->
+  <g stroke="#bbb" stroke-width="2.5"><path d="M74 42 H104 M74 86 H104 M74 130 H104"/></g>
+  <g fill="none" stroke="#D9534F" stroke-width="3" stroke-dasharray="6 5">
+    <path d="M148 42 L182 72"/><path d="M148 86 H182"/><path d="M148 130 L182 100"/>
+  </g>
+  <!-- LLM answer with inline citations -->
+  <rect x="8" y="22" width="70" height="128" rx="10" fill="#EAF1F9" stroke="#4A7BB7" stroke-width="2.5"/>
+  <g stroke="#4A7BB7" stroke-width="3" stroke-linecap="round">
+    <path d="M18 42 H46 M18 86 H46 M18 130 H46 M18 64 H66 M18 108 H66"/>
+  </g>
+  <g fill="#4A7BB7">
+    <rect x="50" y="35" width="20" height="14" rx="4"/><rect x="50" y="79" width="20" height="14" rx="4"/><rect x="50" y="123" width="20" height="14" rx="4"/>
+  </g>
+  <text x="60" y="45.5" class="n">1</text><text x="60" y="89.5" class="n">2</text><text x="60" y="133.5" class="n">3</text>
+  <!-- the AI that wrote the answer -->
+  <g transform="translate(43,19)">
+    <line x1="0" y1="-12" x2="0" y2="-17" stroke="#4A7BB7" stroke-width="3"/>
+    <circle cx="0" cy="-18" r="3.5" fill="#4A7BB7"/>
+    <rect x="-17" y="-13" width="34" height="27" rx="8" fill="#4A7BB7" stroke="#fff" stroke-width="2.5"/>
+    <circle cx="-6.5" cy="-1" r="3" fill="#fff"/><circle cx="6.5" cy="-1" r="3" fill="#fff"/>
+    <path d="M-5 7 Q0 10.5 5 7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <!-- three cited web pages -->
+  <g fill="#fff" stroke="#888" stroke-width="2.5">
+    <rect x="104" y="24" width="44" height="36" rx="6"/><rect x="104" y="68" width="44" height="36" rx="6"/><rect x="104" y="112" width="44" height="36" rx="6"/>
+  </g>
+  <g stroke="#888" stroke-width="2"><path d="M104 33 H148 M104 77 H148 M104 121 H148"/></g>
+  <g stroke="#bbb" stroke-width="2.5" stroke-linecap="round"><path d="M112 43 H140 M112 51 H130 M112 87 H140 M112 95 H130 M112 131 H140 M112 139 H130"/></g>
+  <!-- the one shared evidence -->
+  <rect x="182" y="54" width="50" height="64" rx="7" fill="#FBEAEA" stroke="#D9534F" stroke-width="2.5"/>
+  <rect x="189" y="76" width="36" height="9" rx="2" fill="#F5C2C0"/>
+  <g stroke="#D9534F" stroke-width="2.5" stroke-linecap="round"><path d="M191 67 H223 M191 80.5 H223 M191 94 H223 M191 104 H212"/></g>
+  <text x="43" y="170" class="lbl">AI answer</text>
+  <text x="126" y="170" class="lbl">citations</text>
+  <text x="207" y="170" class="lbl">evidence</text>
+  </g>
+  <text x="120" y="207" class="cap">Many Citations,</text>
+  <text x="120" y="228" class="cap">Shared Evidence</text>
+</svg>

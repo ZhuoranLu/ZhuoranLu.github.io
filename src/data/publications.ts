@@ -82,6 +82,33 @@ export const publications: Publication[] = [
     thumb: '/images/papers/tracing-genai-art.svg',
   },
   {
+    id: 'pub-shared-evidence-citations',
+    title:
+      'Many Citations, Shared Evidence: Undisclosed Citation Dependence in Search-Augmented LLM Answers and What Disclosure Changes',
+    authors:
+      'Yuxuan Du, Phongsakon Mark Konrad, Shuai Ma, Qiao Jin, Xinru Wang, and **Zhuoran Lu**†.',
+    venue: 'CHI',
+    venueFull:
+      'The 45th ACM Conference on Human Factors in Computing Systems (CHI), Pittsburgh, May 2027.',
+    year: 2027,
+    focus: ['cognition'],
+    goal: ['understanding', 'designing'],
+    thumb: '/images/papers/shared-evidence-citations.svg',
+  },
+  {
+    id: 'pub-near-death-experience-design',
+    title:
+      'What Does It Mean to Design a Near-Death Experience? Experiential Representation and Evaluation in HCI',
+    authors: 'Yibo Meng, Huidi Lu, Ting Yan, **Zhuoran Lu**†, and Zhicong Lu.',
+    venue: 'CHI',
+    venueFull:
+      'The 45th ACM Conference on Human Factors in Computing Systems (CHI), Pittsburgh, May 2027.',
+    year: 2027,
+    focus: ['social'],
+    goal: ['understanding'],
+    thumb: '/images/papers/near-death-experience-design.svg',
+  },
+  {
     id: 'pub-digital-privacy-end-of-life-care',
     title:
       'When Care Expands and Control Declines: Understanding Digital Privacy in End-of-Life Care',
@@ -99,7 +126,7 @@ export const publications: Publication[] = [
     title:
       'Assist Me, Do Not Replace Me: Terminally Ill Patients’ Expectations and Boundaries for AI in End-of-Life Care',
     authors:
-      'Yibo Meng, Xiujun Chen, Bingyi Liu, Qiuyu Long, Xiaolan Ding, Huidi Lu, and **Zhuoran Lu**†.',
+      'Yibo Meng\\*, Xiujun Chen\\*, Bingyi Liu, Qiuyu Long, Xiaolan Ding, Huidi Lu, and **Zhuoran Lu**†.',
     venue: 'IUI',
     venueFull:
       'The 32nd ACM Conference on Intelligent User Interfaces (IUI), Helsinki, February 2027.',
@@ -139,7 +166,7 @@ export const publications: Publication[] = [
     id: 'pub-fanverse',
     title:
       'FANVERSE: Exploring and Extending Branching Story Universes Across Canon and Fan Fiction',
-    authors: 'Lingyi Long, Xian Li, Shuai Ma, Yi Wang, and **Zhuoran Lu**†.',
+    authors: 'Lingyi Long\\*, Xian Li\\*, Shuai Ma, Yi Wang, and **Zhuoran Lu**†.',
     venue: 'NeurIPS Creative AI',
     venueFull:
       'The 40th Conference on Neural Information Processing Systems (NeurIPS) Creative AI Track, December 2026.',

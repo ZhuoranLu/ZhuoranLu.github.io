@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" font-family="Helvetica, Arial, sans-serif">
+  <style>.cap{font-size:18px;font-weight:700;fill:#222;text-anchor:middle}.lbl{font-size:12px;font-weight:700;fill:#666;text-anchor:middle}</style>
+  <rect width="240" height="240" fill="#fff"/>
+  <g id="art">
+  <!-- view cone from the headset into the represented experience -->
+  <path d="M72 70 L104 26 L104 124 Z" fill="#F2A541" opacity="0.22"/>
+  <!-- represented experience: tunnel of light -->
+  <rect x="104" y="18" width="126" height="112" rx="12" fill="#2E3B5C"/>
+  <ellipse cx="167" cy="74" rx="54" ry="45" fill="#45557B"/>
+  <ellipse cx="167" cy="74" rx="37" ry="31" fill="#7183AA"/>
+  <ellipse cx="167" cy="74" rx="22" ry="19" fill="#F7E3B0"/>
+  <circle cx="167" cy="74" r="10" fill="#fff"/>
+  <!-- person in a VR headset -->
+  <circle cx="46" cy="70" r="20" fill="#D9534F"/>
+  <path d="M14 134 Q14 98 46 98 Q78 98 78 134 Z" fill="#D9534F"/>
+  <rect x="26" y="61" width="48" height="17" rx="6" fill="#333"/>
+  <!-- evaluation: a rating of the experience -->
+  <g stroke="#5BA888" stroke-width="2.5">
+    <circle cx="131" cy="150" r="7" fill="#5BA888"/><circle cx="149" cy="150" r="7" fill="#5BA888"/><circle cx="167" cy="150" r="7" fill="#5BA888"/>
+    <circle cx="185" cy="150" r="7" fill="#fff"/><circle cx="203" cy="150" r="7" fill="#fff"/>
+  </g>
+  <text x="167" y="176" class="lbl">evaluation</text>
+  <text x="46" y="154" class="lbl">experiencer</text>
+  </g>
+  <text x="120" y="207" class="cap">Designing a</text>
+  <text x="120" y="228" class="cap">Near-Death Experience</text>
+</svg>

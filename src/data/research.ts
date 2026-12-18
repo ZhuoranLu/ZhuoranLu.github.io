@@ -39,6 +39,8 @@ export const RESEARCH_PLACEMENTS: Record<string, ResearchPlacement> = {
   'pub-open-web-deep-search': { foundations: ['ai'], domains: [] },
   'pub-tracing-genai-art': { foundations: ['human', 'interaction'], domains: ['creative-work'] },
   'pub-digital-privacy-end-of-life-care': { foundations: ['human'], domains: ['health'] },
+  'pub-shared-evidence-citations': { foundations: ['human', 'ai', 'interaction'], domains: ['social-media'] },
+  'pub-near-death-experience-design': { foundations: ['human', 'interaction'], domains: ['health'] },
   'pub-ai-boundaries-end-of-life-care': { foundations: ['human', 'interaction'], domains: ['health'] },
   'pub-self-routing-multi-memory': { foundations: ['ai'], domains: [] },
   'pub-interpret-agent-behavior': { foundations: ['ai'], domains: [] },
