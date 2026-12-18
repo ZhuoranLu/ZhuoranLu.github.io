@@ -94,25 +94,29 @@ export function Lab() {
 
   return (
     <Layout sidebar={false}>
-      <section id="lab" tabIndex={-1} className="pb-12 pt-12 sm:pt-16">
-        <h1 className="text-5xl font-semibold tracking-tight text-brand-heading sm:text-6xl">{lab.name}</h1>
-        <p className="mt-3 text-lg text-brand-heading">{lab.fullName}</p>
-        <p className="mt-1 text-sm text-brand-muted">{lab.affiliation}</p>
-        <div className="mt-8 max-w-[38rem] space-y-4 text-[17px] leading-relaxed">
-          {lab.intro.map((paragraph, i) => <p key={i}>{renderInline(paragraph)}</p>)}
+      <section id="lab" tabIndex={-1} className="grid gap-12 pb-12 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16">
+        <div>
+          <h1 className="text-5xl font-semibold tracking-tight text-brand-heading sm:text-6xl">{lab.name}</h1>
+          <p className="mt-3 text-lg text-brand-heading">{lab.fullName}</p>
+          <p className="mt-1 text-sm text-brand-muted">{lab.affiliation}</p>
+          <div className="mt-8 space-y-4 text-[17px] leading-relaxed">
+            {lab.intro.map((paragraph, i) => <p key={i}>{renderInline(paragraph)}</p>)}
+          </div>
         </div>
-        <h2 className="sr-only">Research Directions</h2>
-        <ul className="mt-12 grid gap-8 border-t border-brand-border pt-8 sm:grid-cols-3 sm:gap-10">
-          {RESEARCH_FOUNDATIONS.map((item) => (
-            <li key={item.id}>
-              <span className="flex items-center gap-2.5 text-base font-semibold text-brand-heading">
-                <span aria-hidden="true" className="h-3 w-3 rounded-full" style={{ backgroundColor: item.color }} />
-                {item.label}
-              </span>
-              <span className="mt-1.5 block text-sm leading-relaxed text-brand-muted">{item.description}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="border-t border-brand-border pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-2">
+          <h2 className="text-xs font-semibold uppercase tracking-wide text-brand-subtle">Research Directions</h2>
+          <ul className="mt-5 space-y-6">
+            {RESEARCH_FOUNDATIONS.map((item) => (
+              <li key={item.id}>
+                <span className="flex items-center gap-2.5 text-base font-semibold text-brand-heading">
+                  <span aria-hidden="true" className="h-3 w-3 rounded-full" style={{ backgroundColor: item.color }} />
+                  {item.label}
+                </span>
+                <span className="mt-1.5 block text-sm leading-relaxed text-brand-muted">{item.description}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <Section id="lab-members" title="People">
