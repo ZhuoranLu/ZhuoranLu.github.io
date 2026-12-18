@@ -1,11 +1,9 @@
 import type { LabMember, Publication } from '@/types'
 import { RESEARCH_PLACEMENTS, type ResearchFoundation } from '@/data/research'
 
-const SENIOR_AUTHOR = /\*\*Zhuoran Lu\*\*†/
-
-/** Lab papers are those on which Zhuoran Lu is the senior author (†). */
+/** Every listed publication counts as a lab paper, in the site's display order. */
 export function labPublications(publications: readonly Publication[]) {
-  return publications.filter((paper) => SENIOR_AUTHOR.test(paper.authors))
+  return [...publications]
 }
 
 /** Whether a member appears as an author, matched on the full name only. */

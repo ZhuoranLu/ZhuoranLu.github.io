@@ -46,11 +46,12 @@ afterEach(async () => {
 })
 
 describe('lab data', () => {
-  it('counts only senior-author papers as lab papers', () => {
-    const papers = labPublications(publications)
-    expect(papers.length).toBeGreaterThan(0)
-    for (const paper of papers) expect(paper.authors, paper.id).toContain('**Zhuoran Lu**†')
-    expect(papers.map((paper) => paper.id)).not.toContain('pub-likelihood-not-authorship')
+  it('counts every listed publication as a lab paper, in display order', () => {
+    expect(labPublications(publications).map((paper) => paper.id)).toEqual(publications.map((paper) => paper.id))
+  })
+
+  it('places every person in exactly one of members or alumni', () => {
+    for (const member of labMembers) expect(['member', 'alumni'], member.id).toContain(member.status)
   })
 
   it('matches members by full author name only', () => {
@@ -84,7 +85,12 @@ describe('lab page', () => {
   it('renders the lab, every member, and all lab papers', async () => {
     await open('/lab')
     expect(host.querySelector('h2')?.textContent).toBe(lab.name)
-    for (const member of labMembers) expect(host.textContent).toContain(member.name)
+    expect(host.textContent).toContain(lab.fullName)
+    const section = (id: string) => host.querySelector(`#${id}`)?.textContent ?? ''
+    for (const member of labMembers) {
+      expect(section(member.status === 'member' ? 'lab-members' : 'lab-alumni'), member.id).toContain(member.name)
+      expect(section(member.status === 'member' ? 'lab-alumni' : 'lab-members'), member.id).not.toContain(member.name)
+    }
     expect(cards()).toHaveLength(labPublications(publications).length)
     expect(document.title).toContain(lab.name)
   })

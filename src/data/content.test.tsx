@@ -12,6 +12,7 @@ import { experiences } from './experiences'
 import { service } from './service'
 import { navItems } from './nav'
 import { VENUES } from './venues'
+import { labMembers } from './lab'
 import { FOCUS_OPTIONS, GOAL_OPTIONS, VENUE_OPTIONS } from './filters'
 
 const home = renderToStaticMarkup(<MemoryRouter><Home /></MemoryRouter>)
@@ -49,6 +50,12 @@ describe('site content integrity', () => {
     }
   })
 
+  it('gives lab members valid optional homepage links', () => {
+    for (const member of labMembers) {
+      if (member.url !== undefined) expect(new URL(member.url).protocol, member.id).toMatch(/^https?:$/)
+    }
+  })
+
   it('uses registered venues, nonempty tag arrays, and valid optional links', () => {
     const focusValues = FOCUS_OPTIONS.filter((option) => option.value !== 'all').map((option) => option.value)
     const goalValues = GOAL_OPTIONS.filter((option) => option.value !== 'all').map((option) => option.value)
@@ -72,6 +79,7 @@ describe('site content integrity', () => {
       ...attributes(index, 'href'),
       ...publications.flatMap((paper) => paper.thumb ? [paper.thumb] : []),
       profile.avatar, profile.cvUrl,
+      ...labMembers.flatMap((member) => member.avatar ? [member.avatar] : []),
       ...manifest.icons.map((icon) => icon.src),
     ]
     // In-app routes render as "#/lab" under HashRouter; the test router prints them without "#".

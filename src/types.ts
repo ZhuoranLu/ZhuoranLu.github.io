@@ -50,6 +50,12 @@ export interface LabMember {
   /** e.g. "M.S. student". */
   program: string
   institution: string
+  /** Photo served from public/, e.g. "/images/lab/yibo-meng.jpg"; initials are shown without one. */
+  avatar?: string
+  /** Personal homepage; the name links to it when present. */
+  url?: string
+  /** Current lab member or alumni; decides the People subsection. */
+  status: 'member' | 'alumni'
 }
 
 export interface ServiceGroup {
