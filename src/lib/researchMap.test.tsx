@@ -24,7 +24,7 @@ describe('research map', () => {
   it('supports independent dimensions and intersects multi-label membership without duplicates or reordering', () => {
     const original = structuredClone(publications)
     const papers = selectResearchPapers(publications, { foundation: 'ai', domain: 'social-media' })
-    expect(papers.map((paper) => paper.id)).toEqual(['pub-llm-adversarial-risks-interventions', 'pub-llm-adversarial-lbw', 'pub-pearl', 'pub-synthetic-data-generation', 'pub-biased-language'])
+    expect(papers.map((paper) => paper.id)).toEqual(['pub-shared-evidence-citations', 'pub-llm-adversarial-risks-interventions', 'pub-llm-adversarial-lbw', 'pub-pearl', 'pub-synthetic-data-generation', 'pub-biased-language'])
     expect(selectResearchPapers(publications, { foundation: 'human', domain: null }).map((paper) => paper.id)).toContain('pub-modeling-human-trust')
     expect(selectResearchPapers(publications, { foundation: null, domain: 'creative-work' }).map((paper) => paper.id)).toEqual([
       'pub-likelihood-not-authorship', 'pub-tracing-genai-art', 'pub-fanverse', 'pub-whatelse', 'pub-pearl',

@@ -82,6 +82,33 @@ export const publications: Publication[] = [
     thumb: '/images/papers/tracing-genai-art.svg',
   },
   {
+    id: 'pub-shared-evidence-citations',
+    title:
+      'Many Citations, Shared Evidence: Undisclosed Citation Dependence in Search-Augmented LLM Answers and What Disclosure Changes',
+    authors:
+      'Yuxuan Du, Phongsakon Mark Konrad, Shuai Ma, Qiao Jin, Xinru Wang, and **Zhuoran Lu**†.',
+    venue: 'CHI',
+    venueFull:
+      'The 45th ACM Conference on Human Factors in Computing Systems (CHI), Pittsburgh, May 2027.',
+    year: 2027,
+    focus: ['cognition'],
+    goal: ['understanding', 'designing'],
+    thumb: '/images/papers/shared-evidence-citations.svg',
+  },
+  {
+    id: 'pub-near-death-experience-design',
+    title:
+      'What Does It Mean to Design a Near-Death Experience? Experiential Representation and Evaluation in HCI',
+    authors: 'Yibo Meng, Huidi Lu, Ting Yan, **Zhuoran Lu**†, and Zhicong Lu.',
+    venue: 'CHI',
+    venueFull:
+      'The 45th ACM Conference on Human Factors in Computing Systems (CHI), Pittsburgh, May 2027.',
+    year: 2027,
+    focus: ['social'],
+    goal: ['understanding'],
+    thumb: '/images/papers/near-death-experience-design.svg',
+  },
+  {
     id: 'pub-digital-privacy-end-of-life-care',
     title:
       'When Care Expands and Control Declines: Understanding Digital Privacy in End-of-Life Care',
