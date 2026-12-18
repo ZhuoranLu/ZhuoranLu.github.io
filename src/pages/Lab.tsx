@@ -13,11 +13,11 @@ import type { LabMember } from '@/types'
 const initials = (name: string) => name.split(/\s+/).map((part) => part[0]).join('').slice(0, 2)
 const plural = (count: number) => `${count} paper${count === 1 ? '' : 's'}`
 
-// The director leads the member grid; the sidebar keeps the contact details.
+// The PI leads the member grid; the sidebar keeps the contact details.
 const director: LabMember = {
   id: 'director',
   name: profile.name,
-  role: 'Lab Director',
+  role: 'Principal Investigator',
   program: profile.title,
   avatar: profile.avatar,
   status: 'member',
@@ -134,7 +134,7 @@ export function Lab() {
           </div>
           <p className="text-sm text-brand-muted">
             <span aria-live="polite">{foundationLabel ? `${plural(visible.length)} in ${foundationLabel}` : plural(visible.length)}</span>
-            {' · '}<span className="publication-lab-member">Underlined</span> names are lab members. * indicates equal contributions, † indicates senior author.
+            {' · '}<span className="publication-lab-member">Underlined</span> names are junior researchers whom I advised. * indicates equal contributions, † indicates senior author.
           </p>
         </div>
         {visible.map((paper) => <PublicationCard key={paper.id} pub={paper} highlightNames={memberNames} />)}
