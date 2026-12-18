@@ -6,7 +6,7 @@ export const lab = {
   name: 'HAI² Lab',
   fullName: 'Human-AI Interaction and Human-Centered AI (HAI²) Lab',
   intro: [
-    'Led by Zhuoran Lu, the lab studies how people engage and collaborate with AI, how social influence beyond AI shapes that collaboration, and how to design AI that better supports people.',
+    'Based in the Department of Data and Systems Engineering at The University of Hong Kong and led by Zhuoran Lu, the lab studies how people engage and collaborate with AI, how social influence beyond AI shapes that collaboration, and how to design AI that better supports people.',
     'Our work spans application areas such as decision making, finance and law, media and communication, health, and creative work.',
   ],
 }

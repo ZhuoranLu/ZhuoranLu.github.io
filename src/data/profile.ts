@@ -2,9 +2,9 @@ import type { Profile } from '@/types'
 
 export const profile: Profile = {
   name: 'Zhuoran Lu',
-  title: 'Senior Research Scientist, Accenture',
-  bio: 'Senior Research Scientist\nCenter for Advanced AI, Accenture',
-  location: 'Mountain View, California',
+  title: 'Assistant Professor, The University of Hong Kong',
+  bio: 'Assistant Professor\nDepartment of Data and Systems Engineering\nThe University of Hong Kong',
+  location: 'Hong Kong',
   email: 'zhuoranlu33@gmail.com',
   avatar: '/images/headshot_1.png',
   cvUrl: '/images/ZhuoranLu_cv_1210.pdf',
@@ -13,7 +13,7 @@ export const profile: Profile = {
 
 /** Intro paragraphs for the About Me section (rendered with inline-link support). */
 export const aboutParagraphs: string[] = [
-  'I am a Senior Research Scientist @ Center for Advanced AI, Accenture, working with Dr. [Michelle Zhou](https://scholar.google.com/citations?user=ycSs2QcAAAAJ&hl=en).',
+  'I am an Assistant Professor in the Department of Data and Systems Engineering at The University of Hong Kong, where I lead the HAI² Lab.',
   'I received my Ph.D. in Computer Science at Purdue University, fortunately advised by Prof. [Ming Yin](http://mingyin.org/).',
   "Prior to Purdue, I received my Bachelor's degree in Computer Science and Statistics from the University of Illinois at Urbana-Champaign in 2019, advised by Prof. [Roxana Girju](https://linguistics.illinois.edu/directory/profile/girju) and Prof. [Richard Sowers](http://publish.illinois.edu/r-sowers/).",
 ]
