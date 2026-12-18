@@ -5,7 +5,7 @@ export const profile: Profile = {
   title: 'Assistant Professor, The University of Hong Kong',
   bio: 'Assistant Professor\nDepartment of Data and Systems Engineering\nThe University of Hong Kong',
   location: 'Hong Kong',
-  email: 'zhuoranlu33@gmail.com',
+  email: 'zhuoranl@hku.hk',
   avatar: '/images/headshot_1.png',
   cvUrl: '/images/ZhuoranLu_cv_1210.pdf',
   scholarUrl: 'https://scholar.google.com/citations?user=nWHEpdcAAAAJ',
