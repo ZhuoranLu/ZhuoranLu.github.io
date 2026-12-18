@@ -63,7 +63,7 @@ describe('lab data', () => {
     expect(isAuthor(fanverse, yibo)).toBe(false)
     // "Xian Li" must not match a different author such as "Xiaobin Hu" or "Hehan Li".
     for (const paper of publications) {
-      if (isAuthor(paper, xian)) expect(paper.authors).toMatch(/(^|, )Xian Li(,| and)/)
+      if (isAuthor(paper, xian)) expect(paper.authors).toMatch(/(^|, )Xian Li(\\\*)?(,| and)/)
     }
   })
 
