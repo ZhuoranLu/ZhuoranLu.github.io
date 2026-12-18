@@ -1,6 +1,7 @@
 import { readFileSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { Home } from '@/pages/Home'
 import { publications } from './publications'
@@ -13,7 +14,7 @@ import { navItems } from './nav'
 import { VENUES } from './venues'
 import { FOCUS_OPTIONS, GOAL_OPTIONS, VENUE_OPTIONS } from './filters'
 
-const home = renderToStaticMarkup(<Home />)
+const home = renderToStaticMarkup(<MemoryRouter><Home /></MemoryRouter>)
 const attributes = (html: string, name: string) =>
   [...html.matchAll(new RegExp(`\\b${name}="([^"]+)"`, 'g'))].map((match) => match[1])
 
@@ -73,7 +74,9 @@ describe('site content integrity', () => {
       profile.avatar, profile.cvUrl,
       ...manifest.icons.map((icon) => icon.src),
     ]
-    for (const url of new Set(urls.filter((url) => url.startsWith('/') && !url.startsWith('//')))) {
+    // In-app routes render as "#/lab" under HashRouter; the test router prints them without "#".
+    const appRoutes = new Set(['/lab'])
+    for (const url of new Set(urls.filter((url) => url.startsWith('/') && !url.startsWith('//') && !appRoutes.has(url)))) {
       const pathname = decodeURIComponent(new URL(url, 'https://example.com').pathname)
       expect(statSync(resolve('public', `.${pathname}`)).isFile(), `Missing public resource: ${url}`).toBe(true)
     }

@@ -44,6 +44,14 @@ export interface Experience {
   detail: string
 }
 
+export interface LabMember {
+  id: string
+  name: string
+  /** e.g. "M.S. student". */
+  program: string
+  institution: string
+}
+
 export interface ServiceGroup {
   id: string
   heading: string
