@@ -47,9 +47,11 @@ export interface Experience {
 export interface LabMember {
   id: string
   name: string
-  /** e.g. "M.S. student". */
-  program: string
-  institution: string
+  /** Position in the lab, e.g. "Ph.D. Student", "Visiting Ph.D. Student", "Research Intern". */
+  role: string
+  /** Own degree program and school, shown together when known, e.g. "M.S. student", "Cornell University". */
+  program?: string
+  institution?: string
   /** Photo served from public/, e.g. "/images/lab/yibo-meng.jpg"; initials are shown without one. */
   avatar?: string
   /** Personal homepage; the name links to it when present. */

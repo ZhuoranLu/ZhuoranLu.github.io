@@ -52,6 +52,7 @@ describe('lab data', () => {
 
   it('places every person in exactly one of members or alumni', () => {
     for (const member of labMembers) expect(['member', 'alumni'], member.id).toContain(member.status)
+    for (const member of labMembers) expect(member.role.trim(), member.id).not.toBe('')
   })
 
   it('matches members by full author name only', () => {
@@ -84,7 +85,7 @@ describe('lab data', () => {
 describe('lab page', () => {
   it('renders the lab, every member, and all lab papers', async () => {
     await open('/lab')
-    expect(host.querySelector('h2')?.textContent).toBe(lab.name)
+    expect(host.querySelector('h1')?.textContent).toBe(lab.name)
     expect(host.textContent).toContain(lab.fullName)
     const section = (id: string) => host.querySelector(`#${id}`)?.textContent ?? ''
     for (const member of labMembers) {
@@ -95,16 +96,29 @@ describe('lab page', () => {
     expect(document.title).toContain(lab.name)
   })
 
-  it('toggles a member filter and clears it', async () => {
+  it('shows no paper counts on people and filters papers by research direction', async () => {
     await open('/lab')
-    const toggle = host.querySelector<HTMLButtonElement>('button[aria-label^="Show"][aria-label$="with Yibo Meng"]')!
-    await act(async () => toggle.click())
-    expect(toggle.getAttribute('aria-pressed')).toBe('true')
-    const expected = filterLabPublications(labPublications(publications), labMembers, { kind: 'member', id: 'yibo-meng' })
+    expect(host.querySelector('#lab-members')?.textContent).not.toMatch(/\d+ papers?/)
+    expect(host.querySelector('#lab-alumni')?.textContent ?? '').not.toMatch(/\d+ papers?/)
+    const pill = (label: string) => [...host.querySelectorAll<HTMLButtonElement>('#lab-publications button[aria-pressed]')].find((button) => button.textContent === label)!
+    await act(async () => pill('AI').click())
+    expect(pill('AI').getAttribute('aria-pressed')).toBe('true')
+    const expected = filterLabPublications(labPublications(publications), labMembers, { kind: 'foundation', id: 'ai' })
     expect(cards()).toEqual(expected.map((paper) => paper.id))
-    await act(async () => buttons('Show all')[0].click())
-    expect(cards()).toHaveLength(labPublications(publications).length)
-    expect(toggle.getAttribute('aria-pressed')).toBe('false')
+    await act(async () => pill('All').click())
+    expect(cards()).toHaveLength(publications.length)
+    expect(pill('All').getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('makes the lab name the only h1 and underlines lab members in author lists', async () => {
+    await open('/lab')
+    const h1s = [...host.querySelectorAll('h1')]
+    expect(h1s.map((h) => h.textContent)).toEqual([lab.name])
+    const underlined = [...host.querySelectorAll('#lab-publications article .publication-lab-member')].map((el) => el.textContent)
+    expect(underlined.length).toBeGreaterThan(0)
+    for (const name of underlined) expect(labMembers.map((member) => member.name)).toContain(name)
+    // "Xian Li" must never underline part of a longer name.
+    expect(underlined).not.toContain('Li')
   })
 
   it('navigates between home and the lab from the header', async () => {

@@ -6,8 +6,8 @@ import { profile } from '@/data/profile'
 import { scrollToSection, type SectionState } from '@/lib/scroll'
 
 const linkClass = (mobile: boolean, current = false) =>
-  `text-sm font-medium transition-colors hover:text-brand-primary ${
-    current ? 'text-brand-primary' : 'text-brand-muted'
+  `text-sm font-medium transition-colors hover:text-brand-link ${
+    current ? 'text-brand-link' : 'text-brand-muted'
   } ${mobile ? 'py-2.5 text-left' : ''}`
 
 function NavLinks({ onSelect, onLab, labCurrent, mobile = false }: {

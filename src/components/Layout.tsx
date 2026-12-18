@@ -5,9 +5,11 @@ import { Footer } from './Footer'
 
 interface LayoutProps {
   children: ReactNode
+  /** Pages with their own h1 render the sidebar name as text. */
+  sidebarNameAs?: 'h1' | 'p'
 }
 
-export function Layout({ children }: LayoutProps) {
+export function Layout({ children, sidebarNameAs }: LayoutProps) {
   return (
     <div className="min-h-screen bg-brand-page text-brand-text">
       <Header />
@@ -15,7 +17,7 @@ export function Layout({ children }: LayoutProps) {
         <div className="lg:grid lg:grid-cols-[16rem_1fr] lg:gap-8">
           <div className="mb-8 lg:mb-0 lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-brand-border">
-              <Sidebar />
+              <Sidebar nameAs={sidebarNameAs} />
             </div>
           </div>
           <main className="rounded-2xl bg-white px-6 py-2 shadow-sm ring-1 ring-brand-border lg:px-10">
