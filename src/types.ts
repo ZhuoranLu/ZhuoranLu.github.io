@@ -56,8 +56,8 @@ export interface LabMember {
   avatar?: string
   /** Personal homepage; the name links to it when present. */
   url?: string
-  /** Current lab member or alumni; decides the People subsection. */
-  status: 'member' | 'alumni'
+  /** Lab member or research intern; decides the People subsection. */
+  status: 'member' | 'intern'
 }
 
 export interface ServiceGroup {

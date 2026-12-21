@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { FaEnvelope, FaFilePdf, FaArrowUpRightFromSquare } from 'react-icons/fa6'
-import { SiGooglescholar } from 'react-icons/si'
+import { FaArrowUpRightFromSquare } from 'react-icons/fa6'
 import { Layout } from '@/components/Layout'
 import { Section } from '@/components/Section'
 import { PublicationCard } from '@/components/PublicationCard'
@@ -46,42 +45,10 @@ function PersonName({ member }: { member: LabMember }) {
   )
 }
 
-function PrincipalInvestigator() {
-  const links = [
-    { href: `mailto:${profile.email}`, label: profile.email, icon: FaEnvelope, external: false },
-    { href: profile.scholarUrl, label: 'Google Scholar', icon: SiGooglescholar, external: true },
-    { href: profile.cvUrl, label: 'CV', icon: FaFilePdf, external: true },
-  ]
-  return (
-    <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
-      <img src={profile.avatar} alt="" className="h-32 w-32 shrink-0 rounded-full object-cover object-[center_15%] sm:h-36 sm:w-36" />
-      <div className="min-w-0">
-        <h3 className="text-xl font-semibold text-brand-heading">
-          <Link to="/" className="!text-brand-heading hover:!text-brand-link hover:!no-underline">{profile.name}</Link>
-        </h3>
-        <p className="mt-0.5 text-sm font-medium text-brand-link">Principal Investigator</p>
-        <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-brand-muted">{profile.bio}</p>
-        <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          {links.map(({ href, label, icon: Icon, external }) => (
-            <li key={label}>
-              <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="inline-flex items-center gap-2">
-                <Icon aria-hidden className="shrink-0 text-brand-subtle" />
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  )
-}
-
 export function Lab() {
   const [foundation, setFoundation] = useState<ResearchFoundation | null>(null)
   const papers = useMemo(() => labPublications(publications), [])
   const visible = filterLabPublications(papers, labMembers, foundation && { kind: 'foundation', id: foundation })
-  const current = labMembers.filter((member) => member.status === 'member')
-  const alumni = labMembers.filter((member) => member.status === 'alumni')
   const memberNames = useMemo(() => labMembers.map((member) => member.name), [])
   const foundationLabel = RESEARCH_FOUNDATIONS.find((item) => item.id === foundation)?.label
 
@@ -120,49 +87,31 @@ export function Lab() {
       </section>
 
       <Section id="lab-members" title="People">
-        <PrincipalInvestigator />
-        {current.length > 0 && (
-          <ul className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
-            {current.map((member) => (
-              <li key={member.id} className="flex flex-col items-center text-center">
-                <Portrait member={member} size="h-28 w-28" />
-                <h3 className="mt-4 font-semibold leading-snug text-brand-heading">
-                  <PersonName member={member} />
-                  {member.url && <FaArrowUpRightFromSquare aria-hidden className="ml-1.5 inline h-2.5 w-2.5 align-baseline text-brand-subtle" />}
-                </h3>
-                <p className="mt-0.5 text-sm text-brand-muted">{member.role}</p>
-                {(member.program || member.institution) && (
-                  <p className="mt-0.5 text-xs leading-relaxed text-brand-muted">
-                    {[member.program, member.institution].filter(Boolean).join(', ')}
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+          <li className="flex flex-col items-center text-center">
+            <img src={profile.avatar} alt="" className="h-28 w-28 shrink-0 rounded-full object-cover object-[center_15%]" />
+            <h3 className="mt-4 font-semibold leading-snug text-brand-heading">
+              <Link to="/" className="!text-brand-heading underline decoration-brand-border decoration-1 underline-offset-4 transition-colors hover:!text-brand-link hover:decoration-brand-link">{profile.name}</Link>
+            </h3>
+            <p className="mt-0.5 text-sm text-brand-muted">Principal Investigator</p>
+          </li>
+          {labMembers.map((member) => (
+            <li key={member.id} className="flex flex-col items-center text-center">
+              <Portrait member={member} size="h-28 w-28" />
+              <h3 className="mt-4 font-semibold leading-snug text-brand-heading">
+                <PersonName member={member} />
+                {member.url && <FaArrowUpRightFromSquare aria-hidden className="ml-1.5 inline h-2.5 w-2.5 align-baseline text-brand-subtle" />}
+              </h3>
+              <p className="mt-0.5 text-sm text-brand-muted">{member.role}</p>
+              {(member.program || member.institution) && (
+                <p className="mt-0.5 text-xs leading-relaxed text-brand-muted">
+                  {[member.program, member.institution].filter(Boolean).join(', ')}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
       </Section>
-
-      {alumni.length > 0 && (
-        <Section id="lab-alumni" title="Alumni">
-          <ul className="grid gap-x-12 sm:grid-cols-2">
-            {alumni.map((member) => (
-              <li key={member.id} className="flex items-center gap-4 border-b border-brand-border py-4">
-                <Portrait member={member} size="h-12 w-12" text="text-sm" />
-                <div className="min-w-0">
-                  <h3 className="font-semibold leading-snug text-brand-heading">
-                    <PersonName member={member} />
-                    {member.url && <FaArrowUpRightFromSquare aria-hidden className="ml-1.5 inline h-2.5 w-2.5 align-baseline text-brand-subtle" />}
-                  </h3>
-                  <p className="text-sm text-brand-muted">
-                    {member.role}
-                    {(member.program || member.institution) && ` · ${[member.program, member.institution].filter(Boolean).join(', ')}`}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
 
       <Section id="lab-publications" title="Publications">
         <div className="mb-6 space-y-3">

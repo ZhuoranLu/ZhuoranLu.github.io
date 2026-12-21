@@ -50,8 +50,8 @@ describe('lab data', () => {
     expect(labPublications(publications).map((paper) => paper.id)).toEqual(publications.map((paper) => paper.id))
   })
 
-  it('places every person in exactly one of members or alumni', () => {
-    for (const member of labMembers) expect(['member', 'alumni'], member.id).toContain(member.status)
+  it('places every person in exactly one of members or interns', () => {
+    for (const member of labMembers) expect(['member', 'intern'], member.id).toContain(member.status)
     for (const member of labMembers) expect(member.role.trim(), member.id).not.toBe('')
   })
 
@@ -89,8 +89,7 @@ describe('lab page', () => {
     expect(host.textContent).toContain(lab.fullName)
     const section = (id: string) => host.querySelector(`#${id}`)?.textContent ?? ''
     for (const member of labMembers) {
-      expect(section(member.status === 'member' ? 'lab-members' : 'lab-alumni'), member.id).toContain(member.name)
-      expect(section(member.status === 'member' ? 'lab-alumni' : 'lab-members'), member.id).not.toContain(member.name)
+      expect(section('lab-members'), member.id).toContain(member.name)
     }
     expect(cards()).toHaveLength(labPublications(publications).length)
     expect(document.title).toContain(lab.name)
@@ -99,7 +98,6 @@ describe('lab page', () => {
   it('shows no paper counts on people and filters papers by research direction', async () => {
     await open('/lab')
     expect(host.querySelector('#lab-members')?.textContent).not.toMatch(/\d+ papers?/)
-    expect(host.querySelector('#lab-alumni')?.textContent ?? '').not.toMatch(/\d+ papers?/)
     const pill = (label: string) => [...host.querySelectorAll<HTMLButtonElement>('#lab-publications button[aria-pressed]')].find((button) => button.textContent === label)!
     await act(async () => pill('AI').click())
     expect(pill('AI').getAttribute('aria-pressed')).toBe('true')
