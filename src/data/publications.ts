@@ -2,7 +2,7 @@ import type { Publication } from '@/types'
 
 // Website publication content. Array order is the display order.
 // Newest first; preprints are interleaved by the month of their first arXiv version.
-// Exception: Deep Search is placed by the author as the latest 2026 entry.
+// Exception: Deep Search and the single-user assistants review are placed by the author at the top of 2026.
 export const publications: Publication[] = [
   {
     id: 'pub-shared-evidence-citations',
@@ -84,6 +84,19 @@ export const publications: Publication[] = [
     focus: ['cognition'],
     goal: ['understanding'],
     thumb: '/images/papers/open-web-deep-search.svg',
+  },
+  {
+    id: 'pub-single-user-assistants-others',
+    title:
+      'When Single-User-Oriented LLM-based Assistants Involve Others: A Scoping Review of Pathways, Risks, and Responses',
+    url: 'https://arxiv.org/abs/2609.14062',
+    authors: 'Yulin Chen, Yang Zhan, **Zhuoran Lu**†, and Qiao Jin.',
+    venue: 'arXiv',
+    venueFull: 'Preprint, 2026.',
+    year: 2026,
+    focus: ['social'],
+    goal: ['understanding'],
+    thumb: '/images/papers/single-user-assistants-others.svg',
   },
   {
     id: 'pub-interpret-agent-behavior',
@@ -226,19 +239,6 @@ export const publications: Publication[] = [
     goal: ['designing'],
     award: 'Best Paper Honorable Mention',
     thumb: '/images/papers/adaptive-ai-assistance-bandits.svg',
-  },
-  {
-    id: 'pub-single-user-assistants-others',
-    title:
-      'When Single-User-Oriented LLM-based Assistants Involve Others: A Scoping Review of Pathways, Risks, and Responses',
-    url: 'https://arxiv.org/abs/2609.14062',
-    authors: 'Yulin Chen, Yang Zhan, **Zhuoran Lu**†, and Qiao Jin.',
-    venue: 'arXiv',
-    venueFull: 'Preprint, 2026.',
-    year: 2026,
-    focus: ['social'],
-    goal: ['understanding'],
-    thumb: '/images/papers/single-user-assistants-others.svg',
   },
   {
     id: 'pub-xagen',
