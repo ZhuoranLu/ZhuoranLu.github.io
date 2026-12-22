@@ -2,6 +2,7 @@ import type { Publication } from '@/types'
 
 // Website publication content. Array order is the display order.
 // Newest first; preprints are interleaved by the month of their first arXiv version.
+// Exception: Deep Search is placed by the author as the latest 2026 entry.
 export const publications: Publication[] = [
   {
     id: 'pub-shared-evidence-citations',
@@ -72,6 +73,19 @@ export const publications: Publication[] = [
     thumb: '/images/papers/self-routing-multi-memory.svg',
   },
   {
+    id: 'pub-open-web-deep-search',
+    title: 'Deep Search in Real-World Web Environments',
+    url: 'https://arxiv.org/abs/2610.30181',
+    authors:
+      'Xiaomin Yu, Hongliang Chen, Zhe Huang, Shilin Yan, Shao-Rong Su, Xuqiao Ma, Feiyang Wang, Jiayu Chen, Jiwei Fang, Yu Yan, Yini Huang, Chen Chen, Ruoxi Cheng, Yuzhi He, Yuhui Zhang, Xiaoxing Hu, Chen Liu, Jianbo Lin, Yijiang Li, Xiaobin Hu, Menglong Li, **Zhuoran Lu**, Weishi Wang, Zhongqi Yue, and Chengwei Qin.',
+    venue: 'arXiv',
+    venueFull: 'Preprint, 2026.',
+    year: 2026,
+    focus: ['cognition'],
+    goal: ['understanding'],
+    thumb: '/images/papers/open-web-deep-search.svg',
+  },
+  {
     id: 'pub-interpret-agent-behavior',
     title: 'How to Interpret Agent Behavior',
     url: 'https://arxiv.org/abs/2605.13625',
@@ -98,6 +112,48 @@ export const publications: Publication[] = [
     focus: ['social'],
     goal: ['designing'],
     thumb: '/images/papers/fanverse.svg',
+  },
+  {
+    id: 'pub-ubiquitous-health-data-end-of-life',
+    title:
+      "When Ubiquitous Health Data Stops Helping: Patients' Experience of Breakdowns in the Data-Interpretation-Action Loop at the End of Life",
+    url: 'https://doi.org/10.1145/3857984',
+    authors:
+      'Yibo Meng, Xinru Wang, Zhuoyan Li, Chengxi Zang, **Zhuoran Lu**†, and Zhicong Lu.',
+    venue: 'IMWUT',
+    venueFull:
+      'Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (IMWUT), December 2026.',
+    year: 2026,
+    focus: ['social'],
+    goal: ['understanding'],
+    thumb: '/images/papers/ubiquitous-health-data-end-of-life.svg',
+  },
+  {
+    id: 'pub-diabetes-computing-systems-disappear',
+    title:
+      '“Can Computing Systems Eventually Disappear?”: A Long-Term Tracking Study on the Use of Diabetes Computing Systems by Patients with Diabetes',
+    url: 'https://doi.org/10.1145/3857983',
+    authors: 'Yibo Meng, Jinyuan Zhan, Yao Lyu, **Zhuoran Lu**†, and Chengxi Zang.',
+    venue: 'IMWUT',
+    venueFull:
+      'Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (IMWUT), December 2026.',
+    year: 2026,
+    focus: ['social'],
+    goal: ['understanding'],
+    thumb: '/images/papers/diabetes-computing-systems-disappear.svg',
+  },
+  {
+    id: 'pub-likelihood-not-authorship',
+    title:
+      'Likelihood Is Not Authorship: Can We Reliably Measure Human Contribution in AI-Assisted Writing?',
+    url: 'https://arxiv.org/abs/2610.19767',
+    authors: 'Hasan Amin, **Zhuoran Lu**, and Ming Yin.',
+    venue: 'arXiv',
+    venueFull: 'Preprint, 2026.',
+    year: 2026,
+    focus: ['cognition'],
+    goal: ['understanding'],
+    thumb: '/images/papers/likelihood-not-authorship.svg',
   },
   {
     id: 'pub-grounded-theory-agent-behavior',
@@ -128,35 +184,6 @@ export const publications: Publication[] = [
     thumb: '/images/papers/greenaudit-bench.svg',
   },
   {
-    id: 'pub-ubiquitous-health-data-end-of-life',
-    title:
-      "When Ubiquitous Health Data Stops Helping: Patients' Experience of Breakdowns in the Data-Interpretation-Action Loop at the End of Life",
-    url: 'https://doi.org/10.1145/3857984',
-    authors:
-      'Yibo Meng, Xinru Wang, Zhuoyan Li, Chengxi Zang, **Zhuoran Lu**†, and Zhicong Lu.',
-    venue: 'IMWUT',
-    venueFull:
-      'Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (IMWUT), 2026.',
-    year: 2026,
-    focus: ['social'],
-    goal: ['understanding'],
-    thumb: '/images/papers/ubiquitous-health-data-end-of-life.svg',
-  },
-  {
-    id: 'pub-diabetes-computing-systems-disappear',
-    title:
-      '“Can Computing Systems Eventually Disappear?”: A Long-Term Tracking Study on the Use of Diabetes Computing Systems by Patients with Diabetes',
-    url: 'https://doi.org/10.1145/3857983',
-    authors: 'Yibo Meng, Jinyuan Zhan, Yao Lyu, **Zhuoran Lu**†, and Chengxi Zang.',
-    venue: 'IMWUT',
-    venueFull:
-      'Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (IMWUT), 2026.',
-    year: 2026,
-    focus: ['social'],
-    goal: ['understanding'],
-    thumb: '/images/papers/diabetes-computing-systems-disappear.svg',
-  },
-  {
     id: 'pub-personalized-agents-judgment',
     title:
       'What Personalized Agents Make Visible: A Diagnostic Framework for AI-Mediated Judgment',
@@ -168,32 +195,6 @@ export const publications: Publication[] = [
     focus: ['cognition'],
     goal: ['understanding'],
     thumb: '/images/papers/personalized-agents-judgment.svg',
-  },
-  {
-    id: 'pub-open-web-deep-search',
-    title: 'Deep Search in Real-World Web Environments',
-    url: 'https://arxiv.org/abs/2610.30181',
-    authors:
-      'Xiaomin Yu, Hongliang Chen, Zhe Huang, Shilin Yan, Shao-Rong Su, Xuqiao Ma, Feiyang Wang, Jiayu Chen, Jiwei Fang, Yu Yan, Yini Huang, Chen Chen, Ruoxi Cheng, Yuzhi He, Yuhui Zhang, Xiaoxing Hu, Chen Liu, Jianbo Lin, Yijiang Li, Xiaobin Hu, Menglong Li, **Zhuoran Lu**, Weishi Wang, Zhongqi Yue, and Chengwei Qin.',
-    venue: 'arXiv',
-    venueFull: 'Preprint, 2026.',
-    year: 2026,
-    focus: ['cognition'],
-    goal: ['understanding'],
-    thumb: '/images/papers/open-web-deep-search.svg',
-  },
-  {
-    id: 'pub-likelihood-not-authorship',
-    title:
-      'Likelihood Is Not Authorship: Can We Reliably Measure Human Contribution in AI-Assisted Writing?',
-    url: 'https://arxiv.org/abs/2610.19767',
-    authors: 'Hasan Amin, **Zhuoran Lu**, and Ming Yin.',
-    venue: 'arXiv',
-    venueFull: 'Preprint, 2026.',
-    year: 2026,
-    focus: ['cognition'],
-    goal: ['understanding'],
-    thumb: '/images/papers/likelihood-not-authorship.svg',
   },
   {
     id: 'pub-bayesian-cascade-credibility',

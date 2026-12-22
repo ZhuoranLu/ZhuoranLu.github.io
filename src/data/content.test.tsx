@@ -65,7 +65,10 @@ describe('site content integrity', () => {
 
   it('lists publications newest first, with preprints interleaved by arXiv month', () => {
     const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    // Placed by the author as the latest 2026 entry, ahead of its arXiv month.
+    const authorPlaced: Record<string, number> = { 'pub-open-web-deep-search': 2026 * 12 + 11 }
     const dated = publications.flatMap((paper) => {
+      if (paper.id in authorPlaced) return [{ id: paper.id, date: authorPlaced[paper.id] }]
       const arxiv = paper.venue === 'arXiv' && paper.url?.match(/abs\/(\d{2})(\d{2})\./)
       if (arxiv) return [{ id: paper.id, date: (2000 + Number(arxiv[1])) * 12 + Number(arxiv[2]) - 1 }]
       const venue = paper.venueFull.match(/(\w+) (\d{4})\.$/)
