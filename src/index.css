@@ -51,8 +51,7 @@
   .publication-title a { @apply text-brand-heading underline-offset-4 hover:text-brand-primary-hover; }
   .publication-authors { @apply mt-1.5 block text-sm leading-relaxed text-brand-muted; }
   .publication-meta { @apply mt-2 block text-[13px] leading-relaxed text-brand-muted; }
-  .publication-venue { @apply mr-2 inline-flex items-center gap-1.5 whitespace-nowrap font-semibold text-brand-heading; }
-  .publication-venue-dot { @apply h-2 w-2 shrink-0 rounded-full; }
+  .publication-venue { @apply mr-2 inline-flex min-w-16 max-w-full translate-y-[-1px] items-center justify-center whitespace-nowrap rounded px-1.5 py-0.5 align-middle text-xs font-semibold text-black; }
   .publication-prelim { @apply mt-0.5 block text-[13px] leading-relaxed text-brand-muted; }
   .publication-award { @apply mt-2 block text-[13px] font-semibold; color: #8F5252; }
   .publication-award-icon { @apply mr-1.5 inline h-3 w-3 align-baseline; }
