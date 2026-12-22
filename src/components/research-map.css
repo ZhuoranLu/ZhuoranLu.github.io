@@ -33,7 +33,6 @@
 .research-stage .react-flow__attribution a { @apply text-brand-muted; }
 .research-map-foot { @apply flex flex-wrap items-center gap-2 border-t border-brand-border px-4 py-3 text-xs text-brand-muted; }
 .research-inspector { position: absolute; z-index: 10; right: 12px; top: 12px; bottom: 12px; width: 400px; max-width: calc(100% - 24px); overflow-y: auto; @apply rounded-xl border border-brand-border bg-white p-4 shadow-lg; }
-.research-inspector .publication-card { @apply border-0 p-0; }
 .research-inspector-header { position: sticky; top: -16px; z-index: 1; @apply bg-white py-2; }
 .research-back { position: absolute; z-index: 5; top: 12px; left: 12px; @apply bg-white; }
 .research-paper-abstract { @apply mt-5 border-t border-brand-border pt-4; }
