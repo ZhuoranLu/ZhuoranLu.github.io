@@ -1,86 +1,8 @@
 import type { Publication } from '@/types'
 
 // Website publication content. Array order is the display order.
+// Newest first; preprints are interleaved by the month of their first arXiv version.
 export const publications: Publication[] = [
-  {
-    id: 'pub-single-user-assistants-others',
-    title:
-      'When Single-User-Oriented LLM-based Assistants Involve Others: A Scoping Review of Pathways, Risks, and Responses',
-    url: 'https://arxiv.org/abs/2609.14062',
-    authors: 'Yulin Chen, Yang Zhan, **Zhuoran Lu**†, and Qiao Jin.',
-    venue: 'arXiv',
-    venueFull: 'Preprint, 2026.',
-    year: 2026,
-    focus: ['social'],
-    goal: ['understanding'],
-    thumb: '/images/papers/single-user-assistants-others.svg',
-  },
-  {
-    id: 'pub-autoredtrader',
-    title:
-      'AutoRedTrader: Autonomous Red Teaming of Trading Agents through Synthetic Misinformation Injection',
-    url: 'https://arxiv.org/abs/2605.09185',
-    authors:
-      'Zhiwei Liu, Yangyang Yu, Yupeng Cao, Yuechen Jiang, Haohang Li, **Zhuoran Lu**†, Yuyan Wang, Yixiang Zheng, Xiaorui Guo, Calvin Yixiang Cheng, and Sophia Ananiadou.',
-    venue: 'arXiv',
-    venueFull: 'Preprint, 2026.',
-    year: 2026,
-    focus: ['social'],
-    goal: ['designing'],
-    thumb: '/images/papers/autoredtrader.svg',
-  },
-  {
-    id: 'pub-likelihood-not-authorship',
-    title:
-      'Likelihood Is Not Authorship: Can We Reliably Measure Human Contribution in AI-Assisted Writing?',
-    url: 'https://arxiv.org/abs/2610.19767',
-    authors: 'Hasan Amin, **Zhuoran Lu**, and Ming Yin.',
-    venue: 'arXiv',
-    venueFull: 'Preprint, 2026.',
-    year: 2026,
-    focus: ['cognition'],
-    goal: ['understanding'],
-    thumb: '/images/papers/likelihood-not-authorship.svg',
-  },
-  {
-    id: 'pub-skillvetbench',
-    title: 'Benchmarking Security Risk Detection and Verification in Open Agentic Skill Ecosystems',
-    url: 'https://arxiv.org/abs/2606.00925',
-    authors:
-      'Ismail Hossain, Sai Puppala, **Zhuoran Lu**†, Sajedul Talukder, and Nan Jiang.',
-    venue: 'arXiv',
-    venueFull: 'Preprint, 2026.',
-    year: 2026,
-    focus: ['social'],
-    goal: ['designing'],
-    thumb: '/images/papers/skillvetbench.svg',
-  },
-  {
-    id: 'pub-open-web-deep-search',
-    title: 'Deep Search in Real-World Web Environments',
-    url: 'https://arxiv.org/abs/2610.30181',
-    authors:
-      'Xiaomin Yu, Hongliang Chen, Zhe Huang, Shilin Yan, Shao-Rong Su, Xuqiao Ma, Feiyang Wang, Jiayu Chen, Jiwei Fang, Yu Yan, Yini Huang, Chen Chen, Ruoxi Cheng, Yuzhi He, Yuhui Zhang, Xiaoxing Hu, Chen Liu, Jianbo Lin, Yijiang Li, Xiaobin Hu, Menglong Li, **Zhuoran Lu**, Weishi Wang, Zhongqi Yue, and Chengwei Qin.',
-    venue: 'arXiv',
-    venueFull: 'Preprint, 2026.',
-    year: 2026,
-    focus: ['cognition'],
-    goal: ['understanding'],
-    thumb: '/images/papers/open-web-deep-search.svg',
-  },
-  {
-    id: 'pub-tracing-genai-art',
-    title:
-      "Tracing Generative AI in Digital Art: A Longitudinal Study of Chinese Painters' Attitudes, Practices, and Identity Negotiation",
-    url: 'https://arxiv.org/abs/2511.03117',
-    authors: 'Yibo Meng, Ruiqi Chen, **Zhuoran Lu**†, Shuai Ma, and Chengxi Zang.',
-    venue: 'arXiv',
-    venueFull: 'Preprint, 2025.',
-    year: 2025,
-    focus: ['social'],
-    goal: ['understanding'],
-    thumb: '/images/papers/tracing-genai-art.svg',
-  },
   {
     id: 'pub-shared-evidence-citations',
     title:
@@ -248,6 +170,32 @@ export const publications: Publication[] = [
     thumb: '/images/papers/personalized-agents-judgment.svg',
   },
   {
+    id: 'pub-open-web-deep-search',
+    title: 'Deep Search in Real-World Web Environments',
+    url: 'https://arxiv.org/abs/2610.30181',
+    authors:
+      'Xiaomin Yu, Hongliang Chen, Zhe Huang, Shilin Yan, Shao-Rong Su, Xuqiao Ma, Feiyang Wang, Jiayu Chen, Jiwei Fang, Yu Yan, Yini Huang, Chen Chen, Ruoxi Cheng, Yuzhi He, Yuhui Zhang, Xiaoxing Hu, Chen Liu, Jianbo Lin, Yijiang Li, Xiaobin Hu, Menglong Li, **Zhuoran Lu**, Weishi Wang, Zhongqi Yue, and Chengwei Qin.',
+    venue: 'arXiv',
+    venueFull: 'Preprint, 2026.',
+    year: 2026,
+    focus: ['cognition'],
+    goal: ['understanding'],
+    thumb: '/images/papers/open-web-deep-search.svg',
+  },
+  {
+    id: 'pub-likelihood-not-authorship',
+    title:
+      'Likelihood Is Not Authorship: Can We Reliably Measure Human Contribution in AI-Assisted Writing?',
+    url: 'https://arxiv.org/abs/2610.19767',
+    authors: 'Hasan Amin, **Zhuoran Lu**, and Ming Yin.',
+    venue: 'arXiv',
+    venueFull: 'Preprint, 2026.',
+    year: 2026,
+    focus: ['cognition'],
+    goal: ['understanding'],
+    thumb: '/images/papers/likelihood-not-authorship.svg',
+  },
+  {
     id: 'pub-bayesian-cascade-credibility',
     title:
       'One AI Signal, Many Human Judgments: A Bayesian Cascade Analysis of AI-based Credibility Indicators in Online Information Spread',
@@ -279,6 +227,19 @@ export const publications: Publication[] = [
     thumb: '/images/papers/adaptive-ai-assistance-bandits.svg',
   },
   {
+    id: 'pub-single-user-assistants-others',
+    title:
+      'When Single-User-Oriented LLM-based Assistants Involve Others: A Scoping Review of Pathways, Risks, and Responses',
+    url: 'https://arxiv.org/abs/2609.14062',
+    authors: 'Yulin Chen, Yang Zhan, **Zhuoran Lu**†, and Qiao Jin.',
+    venue: 'arXiv',
+    venueFull: 'Preprint, 2026.',
+    year: 2026,
+    focus: ['social'],
+    goal: ['understanding'],
+    thumb: '/images/papers/single-user-assistants-others.svg',
+  },
+  {
     id: 'pub-xagen',
     title:
       'XAgen: Designing Explainability Support for Failure Detection and Correction in Multi-Agent Workflows',
@@ -291,6 +252,19 @@ export const publications: Publication[] = [
     focus: ['cognition'],
     goal: ['designing'],
     thumb: '/images/papers/xagen.svg',
+  },
+  {
+    id: 'pub-skillvetbench',
+    title: 'Benchmarking Security Risk Detection and Verification in Open Agentic Skill Ecosystems',
+    url: 'https://arxiv.org/abs/2606.00925',
+    authors:
+      'Ismail Hossain, Sai Puppala, **Zhuoran Lu**†, Sajedul Talukder, and Nan Jiang.',
+    venue: 'arXiv',
+    venueFull: 'Preprint, 2026.',
+    year: 2026,
+    focus: ['social'],
+    goal: ['designing'],
+    thumb: '/images/papers/skillvetbench.svg',
   },
   {
     id: 'pub-llm-adversarial-risks-interventions',
@@ -307,6 +281,20 @@ export const publications: Publication[] = [
     thumb: '/images/papers/llm-adversarial-risks-interventions.png',
   },
   {
+    id: 'pub-autoredtrader',
+    title:
+      'AutoRedTrader: Autonomous Red Teaming of Trading Agents through Synthetic Misinformation Injection',
+    url: 'https://arxiv.org/abs/2605.09185',
+    authors:
+      'Zhiwei Liu, Yangyang Yu, Yupeng Cao, Yuechen Jiang, Haohang Li, **Zhuoran Lu**†, Yuyan Wang, Yixiang Zheng, Xiaorui Guo, Calvin Yixiang Cheng, and Sophia Ananiadou.',
+    venue: 'arXiv',
+    venueFull: 'Preprint, 2026.',
+    year: 2026,
+    focus: ['social'],
+    goal: ['designing'],
+    thumb: '/images/papers/autoredtrader.svg',
+  },
+  {
     id: 'pub-human-llm-feature-engineering',
     title: 'Human-LLM Collaborative Feature Engineering for Tabular Data',
     url: 'https://openreview.net/forum?id=ohVOD2ixBH',
@@ -319,6 +307,19 @@ export const publications: Publication[] = [
     focus: ['cognition'],
     goal: ['designing'],
     thumb: '/images/papers/human-llm-feature-engineering.png',
+  },
+  {
+    id: 'pub-tracing-genai-art',
+    title:
+      "Tracing Generative AI in Digital Art: A Longitudinal Study of Chinese Painters' Attitudes, Practices, and Identity Negotiation",
+    url: 'https://arxiv.org/abs/2511.03117',
+    authors: 'Yibo Meng, Ruiqi Chen, **Zhuoran Lu**†, Shuai Ma, and Chengxi Zang.',
+    venue: 'arXiv',
+    venueFull: 'Preprint, 2025.',
+    year: 2025,
+    focus: ['social'],
+    goal: ['understanding'],
+    thumb: '/images/papers/tracing-genai-art.svg',
   },
   {
     id: 'pub-from-text-to-trust',

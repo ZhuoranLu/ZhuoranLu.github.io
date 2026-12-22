@@ -63,6 +63,19 @@ describe('site content integrity', () => {
     }
   })
 
+  it('lists publications newest first, with preprints interleaved by arXiv month', () => {
+    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    const dated = publications.flatMap((paper) => {
+      const arxiv = paper.venue === 'arXiv' && paper.url?.match(/abs\/(\d{2})(\d{2})\./)
+      if (arxiv) return [{ id: paper.id, date: (2000 + Number(arxiv[1])) * 12 + Number(arxiv[2]) - 1 }]
+      const venue = paper.venueFull.match(/(\w+) (\d{4})\.$/)
+      const month = venue ? months.indexOf(venue[1]) : -1
+      return month < 0 ? [] : [{ id: paper.id, date: Number(venue![2]) * 12 + month }] // journals without a month are skipped
+    })
+    expect(dated.length).toBeGreaterThan(30)
+    expect(dated.map((item) => item.id)).toEqual([...dated].sort((a, b) => b.date - a.date).map((item) => item.id))
+  })
+
   it('keeps all rendered local resources, thumbnails, CV and manifest icons available', () => {
     const index = readFileSync(resolve('index.html'), 'utf8')
     const manifest = JSON.parse(readFileSync(resolve('public/site.webmanifest'), 'utf8')) as { icons: { src: string }[] }

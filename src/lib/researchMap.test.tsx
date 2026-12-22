@@ -27,14 +27,16 @@ describe('research map', () => {
     expect(papers.map((paper) => paper.id)).toEqual(['pub-shared-evidence-citations', 'pub-llm-adversarial-risks-interventions', 'pub-llm-adversarial-lbw', 'pub-pearl', 'pub-synthetic-data-generation', 'pub-biased-language'])
     expect(selectResearchPapers(publications, { foundation: 'human', domain: null }).map((paper) => paper.id)).toContain('pub-modeling-human-trust')
     expect(selectResearchPapers(publications, { foundation: null, domain: 'creative-work' }).map((paper) => paper.id)).toEqual([
-      'pub-likelihood-not-authorship', 'pub-tracing-genai-art', 'pub-fanverse', 'pub-whatelse', 'pub-pearl',
+      'pub-fanverse', 'pub-likelihood-not-authorship', 'pub-tracing-genai-art', 'pub-whatelse', 'pub-pearl',
     ])
     expect(selectResearchPapers(publications, all)).toEqual(publications)
     expect(publications).toEqual(original)
   })
 
   it('works on an already filtered subset and retains Education as a coming-soon domain', () => {
-    expect(selectResearchPapers([publications[0]], { foundation: 'ai', domain: null })).toEqual([])
+    const humanPaper = publications.filter((paper) => paper.id === 'pub-single-user-assistants-others')
+    expect(humanPaper).toHaveLength(1)
+    expect(selectResearchPapers(humanPaper, { foundation: 'ai', domain: null })).toEqual([])
     const markup = renderToStaticMarkup(<ResearchMap publications={publications} visible={publications}
       selection={{ foundation: null, domain: 'education' }} onSelectionChange={() => {}} />)
     expect(markup).toContain('Education')
