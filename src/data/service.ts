@@ -21,9 +21,9 @@ export const service: ServiceGroup[] = [
     heading: 'Reviewer',
     items: [
       'HCI venues: CHI, CSCW, UIST, DIS, IDC, MobileHCI, NordiCHI, Ubicomp, ISS, CUI, CHI PLAY, SUI, ICMI',
-      'AI venues: NeurIPS, AAAI, EMNLP, ACL',
+      'AI venues: NeurIPS, ICLR, AAAI, EMNLP, ACL',
       'Interdisciplinary venues: ICWSM, CogSci, FAccT, HRI, IUI, HAI',
-      'Journal: IJHCI, TiiS, IPM, TKDD',
+      'Journal: IJHCI, IJHCS, TiiS, IPM, TKDD',
     ],
   },
 ]

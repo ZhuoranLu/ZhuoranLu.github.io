@@ -112,6 +112,7 @@ export const publications: Publication[] = [
     id: 'pub-digital-privacy-end-of-life-care',
     title:
       'When Care Expands and Control Declines: Understanding Digital Privacy in End-of-Life Care',
+    url: 'https://arxiv.org/abs/2610.25773',
     authors: 'Yibo Meng, Bingyi Liu, Lionel Z. Wang, and **Zhuoran Lu**†.',
     venue: 'IEEE S&P',
     venueFull:
@@ -166,6 +167,7 @@ export const publications: Publication[] = [
     id: 'pub-fanverse',
     title:
       'FANVERSE: Exploring and Extending Branching Story Universes Across Canon and Fan Fiction',
+    url: 'https://openreview.net/forum?id=qZQQCeIK8s',
     authors: 'Lingyi Long\\*, Xian Li\\*, Shuai Ma, Yi Wang, and **Zhuoran Lu**†.',
     venue: 'NeurIPS Creative AI',
     venueFull:
@@ -207,6 +209,7 @@ export const publications: Publication[] = [
     id: 'pub-ubiquitous-health-data-end-of-life',
     title:
       "When Ubiquitous Health Data Stops Helping: Patients' Experience of Breakdowns in the Data-Interpretation-Action Loop at the End of Life",
+    url: 'https://doi.org/10.1145/3857984',
     authors:
       'Yibo Meng, Xinru Wang, Zhuoyan Li, Chengxi Zang, **Zhuoran Lu**†, and Zhicong Lu.',
     venue: 'IMWUT',
@@ -221,6 +224,7 @@ export const publications: Publication[] = [
     id: 'pub-diabetes-computing-systems-disappear',
     title:
       '“Can Computing Systems Eventually Disappear?”: A Long-Term Tracking Study on the Use of Diabetes Computing Systems by Patients with Diabetes',
+    url: 'https://doi.org/10.1145/3857983',
     authors: 'Yibo Meng, Jinyuan Zhan, Yao Lyu, **Zhuoran Lu**†, and Chengxi Zang.',
     venue: 'IMWUT',
     venueFull:
